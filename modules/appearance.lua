@@ -2,7 +2,7 @@ hl.config({
 	general = {
 		border_size = 0,
 		gaps_in = 8,
-		gaps_out = 20,
+		gaps_out = 8,
 		layout = "master",
 	},
 
