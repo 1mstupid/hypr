@@ -31,7 +31,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "floating-apps",
 	match = {
-		class = "^(dev\\.lemmy\\.swash|Mullvad Browser|Tor Browser|org\\.kde\\.kdeconnect\\.handler|org\\.kde\\.kdeconnect\\.daemon|com\\.rafaelmardojai\\.Blanket\\.qbittorrent-wr)$",
+		class = "^(dev\\.lemmy\\.swash|Mullvad Browser|Tor Browser|org\\.kde\\.kdeconnect\\.handler|org\\.kde\\.kdeconnect\\.daemon|com\\.rafaelmardojai\\.Blanket|qbittorrent-wr|org\\.keepassxc\\.KeePassXC|KeePass2)$",
 	},
 
 	float = true,
@@ -184,6 +184,7 @@ hl.layer_rule({
 	match = { namespace = "qs-bar" },
 
 	blur = true,
+	shadow = true,
 	no_anim = true,
 	ignore_alpha = 0.55,
 })
@@ -193,6 +194,7 @@ hl.layer_rule({
 	match = { namespace = "qs-notify" },
 
 	blur = true,
+	shadow = true,
 	no_anim = true,
 	ignore_alpha = 0.55,
 })
