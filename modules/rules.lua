@@ -184,8 +184,8 @@ hl.layer_rule({
 	match = { namespace = "qs-bar" },
 
 	blur = true,
-	shadow = true,
 	no_anim = true,
+	dim_around = true,
 	ignore_alpha = 0.55,
 })
 
@@ -194,7 +194,7 @@ hl.layer_rule({
 	match = { namespace = "qs-notify" },
 
 	blur = true,
-	shadow = true,
+	dim_around = true,
 	no_anim = true,
 	ignore_alpha = 0.55,
 })
