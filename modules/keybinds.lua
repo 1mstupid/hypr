@@ -48,6 +48,8 @@ exec("", "XF86AudioNext", "playerctl --player=mpd,%any next", { locked = true })
 
 exec("", "XF86AudioPrev", "playerctl --player=mpd,%any previous", { locked = true })
 
+exec("", "Print", "quickshell ipc -p ~/Projects/quickshell call screenshot capture", { locked = true })
+
 exec("", "XF86AudioRaiseVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+", { locked = true })
 
 exec("", "XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-", { locked = true })
