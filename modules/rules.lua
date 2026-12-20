@@ -7,13 +7,13 @@ hl.window_rule({
 hl.window_rule({
 	name = "global-opacity-exceptions",
 	match = {
-		class = "^(org.gnome.Nautilus|firefox|helium|ghostty|zapfast|GalaxyBudsClient|sioyek|org.pulseaudio.pavucontrol)$",
+		class = "^(org.gnome.Nautilus|firefox|helium|com\\.mitchellh\\.ghostty|zapfast|GalaxyBudsClient|sioyek|org\\.pulseaudio\\.pavucontrol)$",
 	},
-	opacity = "1.0",
+	opacity = "1.0 override 1.0 override",
 })
--- ── PICTURE-IN-PICTURE ──────────────────────────────────────────────────────
+-- PICTURE-IN-PICTURE
 
--- · small, pinned in a corner, and never takes focus
+-- small, pinned in a corner, and never takes focus
 hl.window_rule({
 	name = "picture-in-picture",
 	match = { title = "^(Picture-in-Picture|Picture in picture)$" },
@@ -26,7 +26,7 @@ hl.window_rule({
 	no_focus = true,
 })
 
--- ── FLOATING APPS ───────────────────────────────────────────────────────────
+-- FLOATING APPS
 
 hl.window_rule({
 	name = "floating-apps",
