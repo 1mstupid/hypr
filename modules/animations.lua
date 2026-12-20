@@ -1,28 +1,16 @@
--- Animation curves
+-- Animation curves (tuned for fluid iOS-like sliding on 100 Hz)
 local beziers = {
+	-- Instant launch (~89% travel in first ~30% of duration) with a silky
+	-- deceleration tail and a ~1.1% peak overshoot (~21px on 1920px).
 	{
-		name = "specialWorkSwitch",
-		points = { 0.05, 0.9, 0.1, 1 },
+		name = "iosSlide",
+		points = { 0.18, 1.0, 0.26, 1.045 },
 	},
+	-- Critically-damped sibling (zero overshoot) for exits, fades, and borders
+	-- where rebounding past the target would look glitchy.
 	{
-		name = "emphasizedAccel",
-		points = { 0.3, 0, 0.8, 0.15 },
-	},
-	{
-		name = "emphasizedDecel",
-		points = { 0.05, 0.9, 0.1, 1 },
-	},
-	{
-		name = "standard",
-		points = { 0.25, 1, 0.5, 1 },
-	},
-	{
-		name = "shellBounce",
-		points = { 0.34, 1.56, 0.64, 1 },
-	},
-	{
-		name = "shellSettle",
-		points = { 0.33, 1, 0.68, 1 },
+		name = "iosSettle",
+		points = { 0.16, 1.0, 0.3, 1.0 },
 	},
 }
 
@@ -37,72 +25,75 @@ for _, bezier in ipairs(beziers) do
 	})
 end
 
--- Animation definitions
+-- Animation definitions (speed is in deciseconds: 1 = 100ms)
 local animations = {
-	-- Windows & Layers
+	-- Layers (non-Quickshell; Quickshell surfaces keep no_anim in rules.lua)
 	{
 		leaf = "layersIn",
-		speed = 1.8,
-		bezier = "shellBounce",
+		speed = 3.0,
+		bezier = "iosSlide",
 		style = "slide",
 	},
 	{
 		leaf = "layersOut",
-		speed = 1.8,
-		bezier = "shellBounce",
+		speed = 2.5,
+		bezier = "iosSettle",
 		style = "slide",
 	},
 	{
 		leaf = "fadeLayers",
-		speed = 1.2,
-		bezier = "shellSettle",
+		speed = 2.5,
+		bezier = "iosSettle",
 	},
 
-	-- Windows
+	-- Windows (popin 85% keeps opens/closes cohesive; windowsMove drives tiling & scrolling glides)
 	{
 		leaf = "windowsIn",
-		speed = 1.8,
-		bezier = "shellBounce",
+		speed = 3.2,
+		bezier = "iosSlide",
+		style = "popin 85%",
 	},
 	{
 		leaf = "windowsOut",
-		speed = 1.8,
-		bezier = "shellBounce",
+		speed = 2.6,
+		bezier = "iosSettle",
+		style = "popin 85%",
 	},
 	{
 		leaf = "windowsMove",
-		speed = 1.8,
-		bezier = "shellSettle",
+		speed = 3.8,
+		bezier = "iosSlide",
 	},
 
-	-- Workspaces
+	-- Workspaces (horizontal pager glide; vertical sheet contrast for special workspace)
 	{
 		leaf = "workspaces",
-		speed = 5,
-		bezier = "standard",
-		style = "slidefadevert 15%",
+		speed = 4.5,
+		bezier = "iosSlide",
+		style = "slide",
 	},
 	{
 		leaf = "specialWorkspace",
-		speed = 4,
-		bezier = "specialWorkSwitch",
-		style = "slidefadevert 15%",
+		speed = 4.0,
+		bezier = "iosSlide",
+		style = "slidevert",
 	},
-	-- Border & Fade
+
+	-- Border & Fade (critically damped so opacity never overshoots)
 	{
 		leaf = "fade",
-		speed = 5,
-		bezier = "standard",
+		speed = 3.5,
+		bezier = "iosSettle",
 	},
 	{
 		leaf = "fadeDim",
-		speed = 5,
-		bezier = "standard",
+		speed = 3.5,
+		bezier = "iosSettle",
 	},
 	{
 		leaf = "border",
-		speed = 6,
-		bezier = "standard",
+		speed = 4.0,
+		bezier = "iosSettle",
 	},
 }
 
