@@ -47,3 +47,19 @@ for path in p:lines() do
 end
 
 p:close()
+
+-- Apply dynamic Quickshell overrides last so they win over base modules
+-- without mutating the Nix-packaged config tree.
+local overridePath = (os.getenv("HOME") or "") .. "/.local/xdg/config/hypr-overrides.lua"
+local overrideFile = io.open(overridePath, "r")
+if overrideFile then
+	overrideFile:close()
+	local ok, err = pcall(dofile, overridePath)
+	if not ok then
+		hl.notification.create({
+			text = "hypr-overrides.lua:\n" .. tostring(err),
+			timeout = 8000,
+			icon = "warning",
+		})
+	end
+end

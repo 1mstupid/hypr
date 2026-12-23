@@ -1,5 +1,5 @@
 {
-  description = "Mais um exemplo!";
+  description = "Hyprland flake";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";

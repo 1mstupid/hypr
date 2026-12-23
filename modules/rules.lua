@@ -120,19 +120,9 @@ hl.window_rule({
 	maximize = true,
 })
 
--- ── BROWSER & DIALOG POPUPS ─────────────────────────────────────────────────
+-- BROWSER & DIALOG POPUPS
 
--- · Bitwarden's popup
-hl.window_rule({
-	name = "bitwarden-popup",
-	match = { title = "^(.*Bitwarden.*)$" },
-
-	float = true,
-	size = "26% 47%",
-	center = true,
-})
-
--- · Firefox's Library window
+-- Firefox's Library window
 hl.window_rule({
 	name = "firefox-library",
 	match = { title = "^(Library)$" },
