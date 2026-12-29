@@ -27,7 +27,7 @@ exec(mod .. " SHIFT", "O", "quickshell ipc -p ~/Projects/quickshell call layout 
 exec(mod .. " SHIFT", "M", "quickshell ipc -p ~/Projects/quickshell call music toggle")
 exec(mod, "W", "quickshell ipc -p ~/Projects/quickshell call wallpapers toggle")
 exec(mod .. " SHIFT", "P", "quickshell ipc -p ~/Projects/quickshell call powermenu toggle")
-exec(mod .. " SHIFT", "U", "quickshell ipc -p ~/Projects/quickshell call luma toggle")
+exec(mod .. " SHIFT", "U", "quickshell ipc -p ~/Projects/quickshell call ophelia toggle")
 exec(mod .. " SHIFT", "D", "quickshell ipc -p ~/Projects/quickshell call notifications dismiss")
 exec(mod .. " SHIFT", "B", "quickshell ipc -p ~/Projects/quickshell call notifications invoke")
 
