@@ -16,7 +16,7 @@ local function exec(modifiers, key, command, opts)
 end
 
 -- Applications & Quickshell IPC
-exec(mod, "D", "quickshell ipc -p ~/Projects/quickshell call applauncher toggle")
+exec(mod, "D", "hemorrhagic toggle")
 exec(mod, "T", "quickshell ipc -p ~/Projects/quickshell call tray toggle")
 exec(mod .. " SHIFT", "V", "quickshell ipc -p ~/Projects/quickshell call clipboard toggle")
 exec(mod, "E", "quickshell ipc -p ~/Projects/quickshell call drawer toggle")

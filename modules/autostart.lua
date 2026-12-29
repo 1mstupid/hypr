@@ -1,6 +1,7 @@
 -- Global applications
 local appList = {
 	"quickshell -p ~/Projects/quickshell",
+	"sh -c 'hemorrhagic quit 2>/dev/null || pkill -x hemorrhagic 2>/dev/null || true; i=0; while [ -S \"${XDG_RUNTIME_DIR:-/tmp}/hemorrhagic.sock\" ] && [ $i -lt 20 ]; do sleep 0.05; i=$((i+1)); done; exec hemorrhagic daemon'",
 	"awww-daemon",
 	"swayidle timeout 600 'quickshell ipc -p ~/Projects/quickshell call lock lock' before-sleep 'true'",
 	"wl-paste --type text --watch cliphist store",

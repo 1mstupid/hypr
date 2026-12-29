@@ -193,3 +193,11 @@ hl.layer_rule({
 	},
 	no_anim = true,
 })
+hl.layer_rule({
+	name = "hemorrhagic",
+	match = {
+		namespace = "^hemorrhagic$",
+	},
+	no_anim = true,
+	blur = false,
+})
