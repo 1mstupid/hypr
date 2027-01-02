@@ -6,7 +6,6 @@
     hyprland.url = "github:hyprwm/Hyprland";
     wrappers.url = "github:lassulus/wrappers";
     quickshell.url = "github:1mstupid/quickshell";
-    woomer.url = "github:coffeeispower/woomer";
   };
 
   outputs = {
@@ -26,7 +25,6 @@
         inputs.${package}.packages.${system}.${output};
     in {
       quickshell = input {package = "quickshell";};
-      woomer = input {package = "woomer";};
     };
 
     mkWrapped = {

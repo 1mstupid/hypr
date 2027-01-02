@@ -72,9 +72,6 @@ bind(mod, "DOWN", hl.dsp.focus({ direction = "down" }))
 
 bind("ALT", "TAB", hl.dsp.window.cycle_next())
 
--- Woomer (Screen Zoom)
-exec(mod, "Z", "woomer")
-
 -- Layout Controls
 -- Switch layouts independently for each workspace.
 
